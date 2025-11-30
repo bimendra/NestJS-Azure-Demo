@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # 1. Database Service (MySQL only)
+  mysql: 
+    image: mysql:8.0
+    container_name: nestjs_mysql_db_dev
+    restart: always
+    environment:
+      # These environment variables configure the database container
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      # Persist data outside the container
+      - mysql_data:/var/lib/mysql 
+    ports:
+      # Map the container port (3306) to your host machine port (3306)
+      - "3306:3306" 
+
+volumes:
+  mysql_data:
+    driver: local
